@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Café Flavor</title>
+  <link href="https://fonts.googleapis.com/css2?family=Coiny&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background-color: #FFDEAD;
+      color: #333;
+    }
+
+    header {
+      background-color: #774222;
+      color: white;
+      padding: 30px;
+      text-align: center;
+      font-size: 40px;
+      font-family: "Coiny", system-ui;
+      animation: slideDown 1s ease-out forwards;
+      opacity: 0;
+      transform: translateY(-50px);
+    }
+
+    nav {
+      background-color: #FFDEAD;
+      text-align: center;
+      padding: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav a {
+      margin: 0 15px;
+      text-decoration: none;
+      color: #5b3a1e;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+.brand {
+      font-size: 22px;
+      font-weight: bold;
+      color: #5a3515;
+      font-family: "Coiny", cursive;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+    }
+
+    .nav-links a {
+      color: #5a3515;
+      font-weight: bold;
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      background-color: #774222;
+      color: white;
+    }
+
+    nav a:hover {
+      color: #ff9500;
+    }
+
+    .hero-img {
+      width: 100%;
+      height: 60vh;
+      object-fit: cover;
+      animation: zoomFade 1.5s ease-out forwards;
+      opacity: 0;
+      transform: scale(1.1);
+    }
+
+    marquee {
+      background-color: #FFDEAD;
+      padding: 10px;
+      color: #8b4513;
+      font-weight: bold;
+    }
+
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      padding: 20px;
+      gap: 20px;
+    }
+
+    .sidebar, .special {
+      width: 20%;
+      padding: 20px;
+      background-color: #ffeacb;
+      border-radius: 10px;
+    }
+
+    .content {
+      width: 55%;
+      padding: 20px;
+      background-color: #fff5e6;
+      border-radius: 10px;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 15px;
+    }
+
+    .menu-item {
+      text-align: center;
+      padding: 10px;
+      border-radius: 10px;
+      background-color: #f2d6ad;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      animation: fadeInUp 0.5s ease-in-out both;
+      transform: translateY(20px);
+      opacity: 0;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .menu-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .menu-item img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .btn-pesan {
+      margin-top: 10px;
+      padding: 8px 20px;
+      background: linear-gradient(135deg,#62361b,  #d29f53);
+      border: none;
+      border-radius: 25px;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: inline-block;
+      text-decoration: none;
+    }
+
+    .btn-pesan:hover {
+      background: linear-gradient(135deg, #ff9500, #e0c351);
+      transform: scale(1.05);
+      box-shadow: 0 4px 10px rgba(255, 100, 100, 0.4);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #774222;
+      color: white;
+      margin-top: 30px;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+    }
+
+    input[type="checkbox"] {
+      margin-right: 10px;
+    }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideDown {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes zoomFade {
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .sidebar, .special, .content {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>Selamat Datang di Café Flavor</header>
+
+ <nav>
+    <div class="nav-container">
+      <div class="brand">Café Flavor</div>
+      <div class="nav-links">
+        <a href="index.html"  class="active">Menu</a>
+        <a href="transaksi.html">Transaksi</a>
+        <a href="cart.html"> Keranjang</a>
+        <a href="tentang.html">Kontak & Perusahaan</a>
+      </div>
+    </div>
+  </nav>
+
+  <img src="caffe.jpg" alt="Café Banner" class="hero-img">
+  <marquee>Selamat datang di Café Flavor - Rasa Unik, Suasana Asik!!</marquee>
+
+  <div class="container">
+    <!-- Sidebar Kategori -->
+    <div class="sidebar">
+      <h3>Café Flavor</h3>
+      <p>Kami menawarkan berbagai macam menu enak dan unik dengan rasa khas yang tidak ada duanya.</p><br>
+      <h3>Kategori Menu</h3>
+      <label><input type="checkbox" class="category" value="makanan"> Makanan</label>
+      <label><input type="checkbox" class="category" value="minuman"> Minuman</label>
+      <label><input type="checkbox" class="category" value="dessert"> Dessert</label>
+
+      <br><h4>Contact Us</h4>
+      <ul> 
+        <li>E-mail: <a href="mailto:Flavorcafe@gmail.com">Flavorcafe@gmail.com</a></li>
+        <li>Instagram: <a href="https://instagram.com/Flavor_Cafe" target="_blank">Flavor_Cafe</a></li>
+        <li>Whatsapp: <a href="https://wa.me/62872412762894">0872412762894</a></li>
+      </ul>
+    </div>
+
+    <!-- Konten Menu -->
+    <div class="content">
+      <h2 style="text-align:center;">Menu Tersedia</h2><br>
+      <div class="menu-grid" id="menu-container">
+    
+      </div>
+    </div>
+
+    <!-- Sidebar Diskon -->
+    <div class="special">
+      <h3 style="text-align:center;">Diskon Hari Ini!</h3>
+      <img src="WA.jpg" width="100%" style="border-radius: 15px;" alt="Diskon">
+      <p style="text-align:center; margin-top:10px;"><strong>Diskon 20% untuk semua dessert!</strong></p>
+    </div>
+  </div>
+
+  <footer>© 2025 Café Flavor</footer>
+
+  <script>
+    const menus = [
+      { category: 'makanan', name: 'Bakso Tempur', price: 'Rp25.000', img: 'makanan.jpg' },
+      { category: 'makanan', name: 'Mie Bangladesh', price: 'Rp20.000', img: 'makanan2.jpg' },
+      { category: 'makanan', name: 'Omelet', price: 'Rp35.000', img: 'omelet.jpg' },
+      { category: 'minuman', name: 'Sop Buah', price: 'Rp20.000', img: 'segar2.jpg' },
+      { category: 'minuman', name: 'Fruit Lemon Soda', price: 'Rp25.000', img: 'LEMON.jpg' },
+      { category: 'minuman', name: 'Artisan Tea', price: 'Rp23.000', img: 'TEH.jpg' },
+      { category: 'minuman', name: 'Matcha Latte', price: 'Rp27.000', img: 'MATCHA.jpg' },
+      { category: 'dessert', name: 'Strawberry Parfait', price: 'Rp32.000', img: 'STROBERI.jpg' },
+      { category: 'dessert', name: 'Blueberry Cheesecake', price: 'Rp35.000', img: 'bluberry cake.jpg' },
+      { category: 'dessert', name: 'Grape Pudding', price: 'Rp20.000', img: 'pudding.jpg' },
+      { category: 'dessert', name: 'Thai Crepes With Pandan', price: 'Rp25.000', img: 'thaicrepes.jpg' },
+      { category: 'makanan', name: 'Nasi Hepatitis', price: 'Rp35.000', img: 'nasihepa.jpg' }
+    ];
+
+    const container = document.getElementById('menu-container');
+    const checkboxes = document.querySelectorAll('.category');
+
+    function renderMenus(filterCategories = []) {
+      container.innerHTML = '';
+
+      const filtered = filterCategories.length
+        ? menus.filter(menu => filterCategories.includes(menu.category))
+        : menus;
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<p style="text-align:center;">Tidak ada menu untuk kategori tersebut.</p>';
+        return;
+      }
+
+      filtered.forEach((menu, i) => {
+        const item = document.createElement('div');
+        item.className = 'menu-item';
+        item.style.animationDelay = `${i * 0.1}s`;
+        item.innerHTML = `
+          <img src="${menu.img}" alt="${menu.name}">
+          <p>${menu.name}<br>${menu.price}</p>
+          <a href="transaksi.html" class="btn-pesan">Pesan</a>
+        `;
+        container.appendChild(item);
+      });
+    }
+
+    checkboxes.forEach(box => {
+      box.addEventListener('change', () => {
+        const selected = Array.from(checkboxes)
+          .filter(c => c.checked)
+          .map(c => c.value);
+        renderMenus(selected);
+      });
+    });
+
+    renderMenus(); // Tampilkan semua menu saat awal
+  </script>
+
+</body>
+</html>

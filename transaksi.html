@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Transaksi Café Flavor</title>
+  <link href="https://fonts.googleapis.com/css2?family=Coiny&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+    
+    body {
+      background-color: #FFDEAD;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    header {
+      background-color: #774222;
+      color: white;
+      padding: 30px;
+      text-align: center;
+      font-size: 35px;
+      font-family: "Coiny", system-ui;
+    }
+
+    nav {
+      background-color: #FFDEAD;
+      border-bottom: 2px solid#FFDEAD;
+      position: sticky;
+       top: 0;
+      z-index: 1000;
+      padding: 12px 30px;
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-size: 22px;
+      font-weight: bold;
+      color: #5a3515;
+      font-family: "Coiny", cursive;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+    }
+
+    .nav-links a {
+      color: #5a3515;
+      font-weight: bold;
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      background-color: #774222;
+      color: white;
+    }
+
+    .form-container {
+      max-width: 700px;
+      margin: 30px auto;
+      padding: 30px;
+      background-color: #fff5e6;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+
+    .btn {
+      background: linear-gradient(135deg,#62361b,#d29f53);
+      border: none;
+      color: white;
+      padding: 12px 25px;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 25px;
+      font-size: 16px;
+      transition: all 0.3s ease;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .btn:hover {
+      background: linear-gradient(135deg, #ff9500, #e0c351);
+      transform: scale(1.05);
+    }
+
+     footer {
+      text-align: center;
+      padding: 30px;
+      background-color: #774222;
+      color: white;
+      margin-top: 30px;
+    }
+      label {
+      display: block;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>Formulir Pemesanan Café Flavor</header>
+
+   <nav>
+    <div class="nav-container">
+      <div class="brand">Café Flavor</div>
+      <div class="nav-links">
+        <a href="index.html">Menu</a>
+        <a href="transaksi.html" class="active">Transaksi</a>
+        <a href="cart.html"> Keranjang</a>
+        <a href="tentang.html">Kontak & Perusahaan</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="form-container">
+    <h2>Isi Data Pemesanan</h2>
+    <form id="orderForm">
+      <label for="nama">Nama Pelanggan:</label>
+      <input type="text" id="nama" required>
+
+      <label for="telepon">Nomor Telepon:</label>
+      <input type="text" id="telepon" required>
+
+      <label for="alamat">Alamat:</label>
+      <textarea id="alamat" rows="3" required></textarea>
+
+      <label for="menu">Pilih Menu:</label>
+      <select id="menu" required>
+        <option value="" disabled selected>-- Pilih Menu --</option>
+        <option value="Bakso Tempur|25000">Bakso Tempur - Rp25.000</option>
+        <option value="Mie Bangladesh|20000">Mie Bangladesh - Rp20.000</option>
+        <option value="Sop Buah|20000">Sop Buah - Rp20.000</option>
+        <option value="Strawberry Parfait|25000">Strawberry Parfait - Rp25.000</option>
+        <option value="Fruit Lemon Soda|25000">Fruit Lemon Soda - Rp25.000</option>
+        <option value="Nasi Hepatitis|35000">Nasi Hepatitis - Rp35.000</option>
+      <option value="Omelet|35000">Omelet - Rp35.000</option>
+        <option value="Artisan Tea|23000">Artisan Tea - Rp23.000</option>
+        <option value="Matcha Latte|27000">Matcha Latte - Rp27.000</option>
+        <option value="Blueberry Cheesecake|35000">Blueberry Cheese Cake - Rp35.000</option>
+        <option value="Grape Pudding|20000">Grape Pudding - Rp20.000</option>
+        <option value="Thai Crepes With Pandan|25000">Thai Crepes With Pandan - Rp25.000</option>
+      </select>
+
+      <label for="jumlah">Jumlah Pesanan:</label>
+      <input type="number" id="jumlah" min="1" value="1" required>
+
+      <label for="pembayaran">Metode Pembayaran:</label>
+      <select id="pembayaran" required>
+        <option value="" disabled selected>-- Pilih Metode --</option>
+        <option value="Transfer Bank">Transfer Bank</option>
+        <option value="Bayar di Tempat">Bayar di Tempat</option>
+      </select>
+
+      <button type="submit" class="btn">Kirim Pesanan</button>
+    </form>
+  </div>
+
+  <footer>© 2025 Café Flavor</footer>
+
+  <script>
+    const form = document.getElementById("orderForm");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const nama = document.getElementById("nama").value.trim();
+      const telepon = document.getElementById("telepon").value.trim();
+      const alamat = document.getElementById("alamat").value.trim();
+      const [menuName, menuPrice] = document.getElementById("menu").value.split("|");
+      const jumlah = parseInt(document.getElementById("jumlah").value);
+      const pembayaran = document.getElementById("pembayaran").value;
+
+      const order = {
+        nama,
+        telepon,
+        alamat,
+        menu: menuName,
+        harga: parseInt(menuPrice),
+        jumlah,
+        pembayaran
+      };
+
+      let orders = JSON.parse(localStorage.getItem("orders")) || [];
+      orders.push(order);
+      localStorage.setItem("orders", JSON.stringify(orders));
+
+      localStorage.setItem("namaPelanggan", nama);
+      localStorage.setItem("teleponPelanggan", telepon);
+      localStorage.setItem("alamatPelanggan", alamat);
+      localStorage.setItem("pembayaran", pembayaran);
+
+      window.location.href = "cart.html";
+    });
+  </script>
+
+</body>
+</html>

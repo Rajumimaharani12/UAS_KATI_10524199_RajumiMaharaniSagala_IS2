@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tentang Café Flavor</title>
+  <link href="https://fonts.googleapis.com/css2?family=Coiny&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background-color: #FFDEAD;
+      color: #333;
+    }
+
+    header {
+      background-color: #774222;
+      color: white;
+      padding: 30px;
+      text-align: center;
+      font-size: 40px;
+      font-family: "Coiny", system-ui;
+      animation: slideDown 1s ease-out forwards;
+      opacity: 0;
+      transform: translateY(-50px);
+    }
+
+    nav {
+      background-color: #FFDEAD;
+      padding: 10px 30px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .brand {
+      font-size: 22px;
+      font-weight: bold;
+      color: #5a3515;
+      font-family: "Coiny", cursive;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+    }
+
+    .nav-links a {
+      color: #5a3515;
+      font-weight: bold;
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      background-color: #774222;
+      color: white;
+    }
+
+    marquee {
+      background-color: #FFDEAD;
+      padding: 10px;
+      color: #8b4513;
+      font-weight: bold;
+    }
+
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      padding: 30px;
+      gap: 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .profile, .company {
+      padding: 20px;
+      background-color: #fff5e6;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .profile {
+      flex: 1;
+      text-align: center;
+      animation: fadeInUp 1s ease-out forwards;
+    }
+
+    .profile img {
+      width: 100%;
+      max-width: 300px;
+      border-radius: 12px;
+      margin: 0 auto 15px;
+      display: block;
+      object-fit: cover;
+      height: auto;
+    }
+
+    .company {
+      flex: 2;
+      animation: slideInRight 1.2s ease-out forwards;
+    }
+
+    .company img {
+      width: 100%;
+      max-width: 500px;
+      height: auto;
+      display: block;
+      margin: 0 auto 20px;
+      border-radius: 12px;
+      object-fit: cover;
+      animation: fadeInZoom 1.5s ease-out forwards;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #774222;
+      color: white;
+      margin-top: 30px;
+    }
+
+    ul {
+      list-style-type: none;
+      padding-left: 0;
+    }
+
+    ul li {
+      margin-bottom: 6px;
+    }
+
+    a {
+      color: #5a3515;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+        padding: 15px;
+      }
+    }
+
+    @keyframes slideDown {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInUp {
+      0% {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInZoom {
+      0% {
+        opacity: 0;
+        transform: scale(0.8);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes slideInRight {
+      0% {
+        opacity: 0;
+        transform: translateX(30px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>Tentang Kami</header>
+
+  <nav>
+    <div class="nav-container">
+      <div class="brand">Café Flavor</div>
+      <div class="nav-links">
+        <a href="index.html">Menu</a>
+        <a href="transaksi.html">Transaksi</a>
+        <a href="cart.html">Keranjang</a>
+        <a href="tentang.html" class="active">Tentang Kami</a>
+      </div>
+    </div>
+  </nav>
+
+  <marquee>Kepuasan Anda Adalah Prioritas Kami!</marquee>
+
+  <div class="container">
+    <div class="profile">
+      <h3>Profil Saya</h3><br>
+      <img src="myself.jpg" alt="Profil Rajumi Maharani Sagala">
+      <p><strong>Nama:</strong> Rajumi Maharani Sagala</p>
+      <p><strong>NIM:</strong> 10524199</p>
+      <p><strong>Email:</strong> <a href="mailto:sagalamaharani1@gmail.com">sagalamaharani1@gmail.com</a></p>
+      <p><strong>Instagram:</strong> <a href="https://www.instagram.com/grrlrs_?igsh=dWIxNDV0ajd5MmVl" target="_blank">@grrlrs_</a></p>
+    </div>
+
+    <div class="company" >
+      <h3>Profil Perusahaan</h3><br>
+      <img src="caffe.jpg" alt="Cafe Image">
+      <p>
+        Café Flavor adalah café dengan konsep unik yang menghadirkan berbagai pilihan makanan dan dessert dengan cita rasa khas yang menggoda.
+        Setiap menu kami diracik dengan penuh kreativitas dan kualitas, menghasilkan rasa yang tidak hanya enak, tapi juga nyaman di lidah dan bikin nagih.
+        Dengan suasana hangat dan pelayanan ramah, Café Flavor menjadi tempat yang pas untuk bersantai, berkumpul, atau sekadar menikmati rasa yang tak terlupakan.
+        Di sini, setiap rasa punya karakter, dan setiap kunjungan pasti ingin diulang.
+      </p>
+      <ul>
+        <li><strong>Email:</strong> <a href="mailto:Flavorcafe@gmail.com">Flavorcafe@gmail.com</a></li>
+        <li><strong>Instagram:</strong> <a href="https://instagram.com/Flavor_Cafe" target="_blank">Flavor_Cafe</a></li>
+        <li><strong>WhatsApp:</strong> <a href="https://wa.me/62872412762894">0872-4127-62894</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <footer>© 2025 Café Flavor</footer>
+</body>
+</html>

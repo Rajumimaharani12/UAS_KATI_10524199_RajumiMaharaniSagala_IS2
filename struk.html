@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Struk Pembelian - Café Flavor</title>
+  <link href="https://fonts.googleapis.com/css2?family=Coiny&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      background-color: #FFDEAD;
+      font-family: 'Segoe UI', sans-serif;
+      padding: 30px;
+    }
+
+    .struk-container {
+      background-color: white;
+      max-width: 700px;
+      margin: auto;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      font-family: "Coiny", cursive;
+      margin-bottom: 30px;
+      color: #774222;
+    }
+ 
+    h1{
+      color: rgb(30, 27, 27);
+    }
+    .info p {
+      margin: 6px 0;
+    }
+
+    ul {
+      padding-left: 20px;
+      margin-top: 10px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .total {
+      text-align: right;
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .btn-cetak {
+      display: block;
+      margin: 30px auto 10px;
+      background: linear-gradient(135deg, #62361b, #d29f53);
+      border: none;
+      color: white;
+      padding: 12px 25px;
+      font-weight: bold;
+      border-radius: 25px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-cetak:hover {
+      background: linear-gradient(135deg, #ff9500, #e0c351);
+      transform: scale(1.05);
+    }
+
+    @media print {
+      .btn-cetak {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="struk-container">
+    <h2> Struk Pembelian</h2>
+   <h1 >---------------------------------------------------</h1>
+    <div class="info" id="infoPelanggan">
+   
+    </div>
+
+    <div class="pesanan">
+      <strong>Daftar Pesanan:</strong>
+      <ul id="listPesanan">
+        <!-- Diisi JS -->
+      </ul>
+    </div>
+
+    <div class="total" id="totalHarga">
+      <!-- Diisi JS -->
+    </div>
+
+   <div class="btn-container" style="margin-top: 20px; flex-wrap: wrap;">
+  <button class="btn" onclick="window.print()">🖨️ Cetak Struk</button>
+  <button class="btn" onclick="kembaliKeMenu()">🔙 Kembali ke Menu</button>
+</div>
+
+
+  <script>
+    const orders = JSON.parse(localStorage.getItem("orders")) || [];
+    const nama = localStorage.getItem("namaPelanggan") || "-";
+    const telepon = localStorage.getItem("teleponPelanggan") || "-";
+    const alamat = localStorage.getItem("alamatPelanggan") || "-";
+    const pembayaran = localStorage.getItem("pembayaran") || "-";
+
+    const infoEl = document.getElementById("infoPelanggan");
+    const listEl = document.getElementById("listPesanan");
+    const totalEl = document.getElementById("totalHarga");
+
+    infoEl.innerHTML = `
+      <p><strong>Nama:</strong> ${nama}</p>
+      <p><strong>Telepon:</strong> ${telepon}</p>
+      <p><strong>Alamat:</strong> ${alamat}</p>
+      <p><strong>Metode Pembayaran:</strong> ${pembayaran}</p>
+    `;
+
+    let total = 0;
+    orders.forEach(order => {
+      const subtotal = order.harga * order.jumlah;
+      total += subtotal;
+      const li = document.createElement("li");
+      li.textContent = `${order.menu} x${order.jumlah} - Rp${subtotal.toLocaleString()}`;
+      listEl.appendChild(li);
+    });
+
+    totalEl.textContent = "Total: Rp" + total.toLocaleString();
+
+
+    function kembaliKeMenu() {
+  window.location.href = "index.html";
+}
+
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Keranjang Pesanan - Café Flavor</title>
+  <link href="https://fonts.googleapis.com/css2?family=Coiny&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      background-color: #FFDEAD;
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+    }
+
+    header {
+      background-color: #774222;
+      color: white;
+      padding: 30px;
+      text-align: center;
+      font-size: 35px;
+      font-family: "Coiny", system-ui;
+    }
+
+   nav {
+      background-color: #FFDEAD;
+      border-bottom: 2px solid#FFDEAD;
+      position: sticky;
+       top: 0;
+      z-index: 1000;
+      padding: 12px 30px;
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-size: 22px;
+      font-weight: bold;
+      color: #5a3515;
+      font-family: "Coiny", cursive;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+    }
+
+    .nav-links a {
+      color: #5a3515;
+      font-weight: bold;
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      background-color: #774222;
+      color: white;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 30px auto;
+      background-color: #fff5e6;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 30px;
+    }
+
+    th, td {
+      padding: 12px;
+      border-bottom: 1px solid #ccc;
+      text-align: center;
+    }
+
+    th {
+      background-color: #dba66b;
+      color: #fff;
+    }
+
+    .btn-container {
+      text-align: center;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, #62361b, #d29f53);
+      border: none;
+      color: white;
+      padding: 10px 20px;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 25px;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: linear-gradient(135deg, #ff9500, #e0c351);
+      transform: scale(1.05);
+    }
+
+    .total {
+      text-align: right;
+      font-size: 18px;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    footer {
+      text-align: center;
+      background-color: #774222;
+      color: white;
+      padding: 20px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>Keranjang Pesanan Anda</header>
+
+  <nav>
+    <div class="nav-container">
+      <div class="brand">Café Flavor</div>
+      <div class="nav-links">
+        <a href="index.html">Menu</a>
+        <a href="transaksi.html" >Transaksi</a>
+        <a href="cart.html" class="active"> Keranjang</a>
+        <a href="tentang.html">Kontak & Perusahaan</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h2>Daftar Pesanan</h2>
+    <table>
+  <thead>
+    <tr>
+      <th>No</th>
+      <th>Menu</th>
+      <th>Harga</th>
+      <th>Jumlah</th>
+      <th>Subtotal</th>
+      <th>Aksi</th> 
+  </thead>
+  <tbody id="cartBody">
+
+  </tbody>
+</table>
+
+
+      
+    <div class="total" id="totalHarga">Total: Rp0</div>
+
+    <div class="btn-container">
+      <button class="btn" onclick="tambahPesanan()">+ Tambah Pesanan</button>
+      <button class="btn" onclick="konfirmasi()">✔️ Selesai</button>
+    </div>
+  </div>
+
+  <footer>© 2025 Café Flavor</footer>
+
+  <script>
+    const cartBody = document.getElementById("cartBody");
+    const totalHargaEl = document.getElementById("totalHarga");
+    let orders = JSON.parse(localStorage.getItem("orders")) || [];
+
+   function renderCart() {
+  cartBody.innerHTML = "";
+  let total = 0;
+
+  if (orders.length === 0) {
+    cartBody.innerHTML = "<tr><td colspan='6'>Belum ada pesanan.</td></tr>";
+    totalHargaEl.textContent = "Total: Rp0";
+    return;
+  }
+
+  orders.forEach((order, index) => {
+    const subtotal = order.harga * order.jumlah;
+    total += subtotal;
+
+    const row = document.createElement("tr");
+    row.innerHTML = `
+      <td>${index + 1}</td>
+      <td>${order.menu}</td>
+      <td>Rp${order.harga.toLocaleString()}</td>
+      <td>${order.jumlah}</td>
+      <td>Rp${subtotal.toLocaleString()}</td>
+      <td><button onclick="hapusPesanan(${index})" style="background-color: #ff5b5b; color:white; border:none; padding:5px 10px; border-radius:8px; cursor:pointer;">🗑️ Hapus</button></td>
+    `;
+    cartBody.appendChild(row);
+  });
+
+  totalHargaEl.textContent = "Total: Rp" + total.toLocaleString();
+}
+
+
+    function tambahPesanan() {
+      window.location.href = "transaksi.html";
+    }
+
+    function konfirmasi() {
+      const konfirmasi = confirm("Apakah pembelian sudah sesuai?");
+      if (konfirmasi) {
+        window.location.href = "struk.html";
+      }
+    }
+
+    function hapusPesanan(index) {
+  const konfirmasi = confirm("Yakin ingin menghapus menu ini?");
+  if (konfirmasi) {
+    orders.splice(index, 1); // Hapus data dari array
+    localStorage.setItem("orders", JSON.stringify(orders)); // Simpan kembali
+    renderCart(); // Tampilkan ulang
+  }
+}
+
+    renderCart();
+    
+  </script>
+
+</body>
+</html>
